@@ -1,0 +1,18 @@
+[package]
+name = "shell-handler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Icon handler de Explorer para .apk: IExtractIconW + IPersistFile en Rust"
+
+# Se carga dentro de explorer.exe, así que solo como DLL.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+apk-parse = { path = "../apk-parse" }
+apk-icon = { path = "../apk-icon" }
+
+# SHA-256 para la clave de la caché de iconos: evita que dos rutas distintas
+# colisionen y muestren el icono de otro APK.
+sha2 = { version = "0.10", default-features = false }

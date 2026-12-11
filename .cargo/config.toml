@@ -1,0 +1,4 @@
+# Distribución masiva: el binario NO debe depender de las DLL de Visual C++
+# (vcruntime140.dll / msvcp140.dll) en máquinas sin VC++ Redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,12 @@
+[package]
+name = "apk-icon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Extrae el icono de un APK y lo convierte en un .ico multi-tamaño"
+
+[dependencies]
+apk-parse = { path = "../apk-parse" }
+
+# PNG sigue siendo lo más común; JPEG/WEBP amplían cobertura de apps reales.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }

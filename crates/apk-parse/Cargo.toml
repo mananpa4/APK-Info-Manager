@@ -1,0 +1,9 @@
+[package]
+name = "apk-parse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lectura de APK (ZIP) + AndroidManifest binario (AXML) + resources.arsc"
+
+[dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
