@@ -240,6 +240,12 @@ Installer rules:
 - `[Run] register.bat`; `CurUninstallStepChanged(usUninstall)` runs `unregister.bat`.
 - Inno Setup source currently reads `..\target\release\shell_handler.dll`.
 - No `[Registry]`; registration must not diverge between two sources.
+- **Donation page** inserted before `wpFinished`, titled `Support APK Manager`, with exactly two buttons:
+  `Donate with PayPal` → `https://www.paypal.com/donate/?hosted_button_id=DVGCZBQZCAFYU`;
+  `Buy me a coffee` → `https://buymeacoffee.com/mananpa4g`.
+  Buttons call `ShellExec('open', url, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode)`;
+  failure shows an error but does not abort installation. Source: CompactFiles `HomePage` / `SettingsPage`.
+  Same two donation buttons/links are in README `### Like this project?`.
 - No timestamping / trusted signing is assumed. Test Authenticode does not equal trusted publisher.
 
 ---

@@ -172,6 +172,12 @@ or improved; repo analysis + verification; safe reversible registry checks resto
   `unregister.bat`, `icon.ico`.
 - `[Run] register.bat`, hidden + wait; `CurUninstallStepChanged(usUninstall)` runs `unregister.bat`.
 - `restartreplace`, `uninsrestartdelete`; no `[Registry]`, no Explorer killing.
+- **Donation:** custom page before `wpFinished`; two `TNewButton` controls `Donate with PayPal` +
+  `Buy me a coffee`; URLs `https://www.paypal.com/donate/?hosted_button_id=DVGCZBQZCAFYU` +
+  `https://buymeacoffee.com/mananpa4g`, copied from CompactFiles `HomePage` + `SettingsPage`.
+  `OpenPayPalDonation` / `OpenBuyMeACoffeeDonation`; `ShellExec` `open`, `ewNoWait`; `SW_SHOWNORMAL`;
+  error shown, installation not aborted. README `### Like this project?` repeats same two buttons + links.
+  No app GUI was scaffolded; donation UI is in Inno Setup + README.
 - `SetupIconFile=installer\icon.ico`, `UninstallDisplayIcon={app}\icon.ico`.
 - Existing output in `installer\Output` may be unsigned, test-signed, or quarantined; source presence
   does not prove current rebuildability/signature.
@@ -249,6 +255,10 @@ or improved; repo analysis + verification; safe reversible registry checks resto
 
 ## Recent changes
 
+- **Donation buttons:** ported the two CompactFiles donation buttons + links. Inno installer custom
+  `Donation` page + README buttons. PayPal `DVGCZBQZCAFYU`; Buy Me a Coffee `mananpa4g`.
+  No app GUI created. Original CompactFiles `OpenKoFiCommand` / `OpenGitHubCommand` names are misleading;
+  actual URLs are Buy Me a Coffee + PayPal.
 - Created `CLAUDE.md`, `CLAUDE_CONTEXT.md`, `SKILLS.md`; rewrote `README.md`.
 - Added permanent architecture, commands, registration contract, pipeline, icon limitations, security,
   Liquid Glass fit, testing recipes, Kaspersky process, known issues, decisions, next steps.
@@ -313,8 +323,12 @@ cargo build --release -p shell-handler  # PASS
 - No installer rebuild required for doc-only changes. **Installer rebuilt + test-signed for this
   source change:** Inno `ISCC_EXIT=0`; packs `target\release\shell_handler.dll`; test-signing `Valid`.
   Output `APK-Manager-Setup-1.0.0.exe`; SHA-256
-  `E456E94F0EBBBF66C1BFDCF00FC551199BE91593EEEA64108CE58F32ABA586D7`.
+  `672063B150EE70B59008E52C2673FB05F26976FD4D3C0ED775B179A6EBFA1517`.
   Previous output backed up; no Kaspersky rescan claimed.
+- **Donation verification:** `cargo test --workspace` 29 passed; DLL + installer built; static checks
+  passed for exactly **two** donation buttons + original two URLs + `OnClick` handlers + `ShellExec`
+  `open`/`ewNoWait`, custom `Donation` page, README buttons + links, source match in CompactFiles.
+  No browser navigation / external click tested; no screenshot; no Kaspersky rescan.
 
 ---
 

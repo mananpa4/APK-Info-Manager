@@ -137,6 +137,21 @@ Source `installer\APK-Manager.iss` reads `..\target\release\shell_handler.dll`; 
 `[Run] register.bat`, `CurUninstallStepChanged(usUninstall)` → `unregister.bat`.
 `restartreplace`, `uninsrestartdelete`, no Explorer kill. `/reg:64` remains required in `.bat`.
 
+Donation page regression checks:
+
+```powershell
+$iss = [IO.File]::ReadAllText('E:\REPOS\GitHub\APK-Info-Manager\installer\APK-Manager.iss')
+$iss.Contains('Donate with PayPal')
+$iss.Contains('Buy me a coffee')
+$iss.Contains('https://www.paypal.com/donate/?hosted_button_id=DVGCZBQZCAFYU')
+$iss.Contains('https://buymeacoffee.com/mananpa4g')
+$iss.Contains('OpenPayPalDonation') -and $iss.Contains('OpenBuyMeACoffeeDonation')
+```
+Rebuild + render/click-test the Inno `Donation` page; verify two buttons, both `ShellExec` handlers,
+exact URLs, failure message, no installation abort, README buttons + links. Do not open browser in
+automated URL-mapping tests unless external navigation is intended. Source pattern from CompactFiles
+HomePage + SettingsPage; `OpenKoFiCommand` / `OpenGitHubCommand` names don't reflect actual URLs.
+
 Embed prebuilt signed DLL:
 
 ```powershell

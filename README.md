@@ -281,6 +281,19 @@ target-signed/             local test-signed output (not source)
 
 ---
 
+### Like this project?
+
+Please consider supporting APK Manager with a donation.
+
+<p align="center">
+  <a href="https://www.paypal.com/donate/?hosted_button_id=DVGCZBQZCAFYU" target="_blank" rel="noopener noreferrer"><img height="42" style="border:0px;height:42px;" src="https://img.shields.io/badge/Donate%20with-PayPal-003087?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" border="0" alt="Donate with PayPal" /></a>
+  <a href="https://buymeacoffee.com/mananpa4g" target="_blank" rel="noopener noreferrer"><img height="42" style="border:0px;height:42px;" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&amp;logo=buy-me-a-coffee&amp;logoColor=black" border="0" alt="Buy me a coffee" /></a>
+</p>
+
+The two donation buttons/links are also on the installer **Support APK Manager** page, before Finished.
+
+---
+
 ## Rebuild locked DLL
 
 Once Explorer has loaded `shell_handler.dll`, it can stay write-locked. Unregister first, rebuild,
